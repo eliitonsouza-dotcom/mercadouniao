@@ -8,7 +8,7 @@
 const CONFIG = {
   // ---- Contato -------------------------------------------------
   // Formato: 55 + DDD + número, só dígitos. Ex.: 5566999887766
-  whatsapp: '5566000000000',          // << TROCAR PELO NÚMERO REAL
+  whatsapp: '5566992487634',
   instagram: 'soumarcoantoniocorretor',
   email: '',                           // opcional, ex.: 'marco@exemplo.com.br'
 
