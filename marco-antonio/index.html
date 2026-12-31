@@ -172,7 +172,7 @@ body.menu-on #menu-btn span::after{top:0;transform:rotate(-45deg)}
 .ruido{position:absolute;inset:0;opacity:.035;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.26fr .74fr;gap:clamp(32px,5vw,72px);align-items:center}
 h1{font-size:clamp(34px,5.1vw,62px);font-weight:800;letter-spacing:-.045em;margin:24px 0 22px}
 h1 .l1{color:var(--tx-m)}
 .hero p.sub{font-size:clamp(16px,2vw,19.5px);max-width:50ch}
@@ -180,7 +180,8 @@ h1 .l1{color:var(--tx-m)}
 .destaque::before{content:"";position:absolute;inset:.06em -.04em .02em;z-index:-1;border-radius:8px;
   background:var(--g-gold);transform-origin:left;animation:marcar 1.1s var(--e) 1.3s both}
 @keyframes marcar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.acoes{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 0}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
+.hero .acoes .btn{padding:16px 26px;font-size:15px}
 .mini{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
 .mini div{flex:1;min-width:112px}
 .mini b{display:block;font-family:'Sora';font-size:clamp(19px,2.5vw,25px);font-weight:700;color:var(--gold-2);letter-spacing:-.03em}
@@ -458,41 +459,133 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
   .rv,.rv-x,.rv-s{opacity:1!important;transform:none!important}
   .linha > span{transform:none!important}
 }
+
+/* ====================================================================
+   ESTRUTURA ESPELHADA NO MODELO
+   ==================================================================== */
+
+/* ---- cabeçalho fixo: rosto + nome + CTA sempre visível ---- */
+header{background:rgba(22,10,4,.9);backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid var(--line);padding:11px 0}
+header.fixo{padding:9px 0;background:rgba(22,10,4,.95)}
+.eu{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+.eu img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid rgba(240,204,96,.5);transition:width .45s var(--e),height .45s var(--e),transform .5s var(--e-b)}
+header.fixo .eu img{width:40px;height:40px}
+.eu:hover img{transform:scale(1.07)}
+.eu b{display:block;font-family:'Sora';font-size:16px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.eu small{display:block;font-size:11.5px;color:var(--tx-f);line-height:1.3;margin-top:1px}
+.topo .btn-topo{padding:12px 24px;font-size:14.5px;margin-left:8px}
+
+/* ---- faixa de renda, logo abaixo do hero ---- */
+.banda-renda{position:relative;z-index:3;background:linear-gradient(180deg,#120804,#1F0E06);
+  border-block:1px solid var(--line);padding:clamp(26px,3.6vw,40px) 0}
+.fr-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,56px);align-items:center}
+.fr-ctrl > label{display:block;font-size:14.5px;font-weight:600;color:var(--tx-m);margin-bottom:4px}
+.fr-ctrl .v{font-family:'Sora';font-size:clamp(32px,4.4vw,46px);font-weight:800;letter-spacing:-.04em;
+  background:var(--g-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  font-variant-numeric:tabular-nums;display:block;margin-bottom:14px}
+.faixas{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px}
+.faixas span{font-size:12.5px;font-weight:700;color:var(--tx-f);padding-left:10px;
+  border-left:2px solid rgba(240,204,96,.18);transition:color .35s,border-color .35s}
+.faixas span.ativa{color:var(--gold-2);border-left-color:var(--gold)}
+.fr-res{padding-left:clamp(0px,2.4vw,28px);border-left:1px solid var(--line)}
+.fr-res h3{font-size:clamp(18px,2.2vw,22px);color:var(--gold-2);margin-bottom:8px}
+.fr-res p{font-size:15px;color:var(--tx-m);line-height:1.55;min-height:3em}
+.fr-res .ir{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;font-weight:700;
+  color:var(--gold-2);transition:gap .35s var(--e)}
+.fr-res .ir:hover{gap:14px}
+.fr-res .ir svg{width:16px;height:16px}
+
+/* ---- seção "Quem sou eu" ---- */
+.quem{display:grid;grid-template-columns:.84fr 1.16fr;gap:clamp(30px,4.6vw,66px);align-items:start}
+.quem-txt p{font-size:16.5px;color:var(--tx-m);line-height:1.72;margin-bottom:15px;max-width:60ch}
+.quem-txt p.ola{font-size:clamp(19px,2.4vw,23px);color:var(--tx);font-weight:600;line-height:1.5}
+.meus-numeros{margin-top:46px;padding-top:34px;border-top:1px solid var(--line)}
+.meus-numeros h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.grid-num{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+.grid-num b{display:block;font-family:'Sora';font-size:clamp(26px,3.5vw,36px);font-weight:800;letter-spacing:-.04em;
+  background:var(--g-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  font-variant-numeric:tabular-nums;line-height:1.1}
+.grid-num span{display:block;font-size:13px;color:var(--tx-f);line-height:1.42;margin-top:5px}
+
+/* ---- MCMV: como a entrada chega a zero ---- */
+.intro-mcmv{font-size:clamp(16px,1.9vw,18.5px);color:var(--dk-m);max-width:72ch;line-height:1.7}
+.zero{margin-top:52px;padding:clamp(26px,3.6vw,40px);border-radius:var(--r-l);background:#fff;
+  border:1px solid rgba(138,52,20,.1);box-shadow:0 18px 44px -22px rgba(94,32,12,.22)}
+.zero h3{font-size:clamp(21px,2.8vw,27px);margin-bottom:8px}
+.zero > p{font-size:15px;color:var(--dk-m);max-width:62ch}
+.pilha{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:28px 0 20px}
+.bloco{flex:1 1 150px;padding:18px 20px;border-radius:16px;color:var(--cream);position:relative;overflow:hidden}
+.bloco b{display:block;font-family:'Sora';font-size:15.5px;font-weight:700;margin-bottom:3px}
+.bloco span{font-size:12.5px;opacity:.82;line-height:1.4}
+.bloco.b-a{background:linear-gradient(135deg,#8A3414,#C85426)}
+.bloco.b-b{background:linear-gradient(135deg,#C85426,#E07A3A)}
+.bloco.b-c{background:linear-gradient(135deg,#C98A1E,#E8B33C);color:#2B1408}
+.bloco.b-d{flex:1 1 170px;background:var(--g-gold);color:#2B1408;
+  box-shadow:0 14px 32px -12px rgba(232,179,60,.6)}
+.bloco::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);
+  transform:translateX(-120%);animation:varre 4.5s var(--e) infinite}
+.bloco.b-b::after{animation-delay:.4s}.bloco.b-c::after{animation-delay:.8s}.bloco.b-d::after{animation-delay:1.2s}
+@keyframes varre{0%,55%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+.zero .nota{font-size:12.5px;color:var(--dk-f);line-height:1.6;padding-top:18px;border-top:1px solid var(--line-d)}
+
+/* ---- botão flutuante "minhas possibilidades" ---- */
+#possib{position:fixed;left:18px;bottom:20px;z-index:94;padding:14px 26px;border-radius:100px;
+  background:var(--g-gold);color:#2B1408;font-weight:700;font-size:14.5px;
+  box-shadow:0 16px 38px -12px rgba(232,179,60,.65);opacity:0;transform:translateY(22px) scale(.9);
+  pointer-events:none;transition:all .55s var(--e-b)}
+#possib.on{opacity:1;transform:none;pointer-events:auto}
+#possib:hover{transform:translateY(-4px) scale(1.04)}
+
+@media(max-width:1000px){ .quem{grid-template-columns:1fr} }
+@media(max-width:640px){ .grid-num{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:800px){ .fr-grid{grid-template-columns:1fr;gap:22px}
+  .fr-res{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:20px}
+  .fr-res p{min-height:0} }
+@media(max-width:820px){
+  .eu small{display:none}
+  .eu b{font-size:15px}
+  .topo .btn-topo{display:inline-flex;padding:11px 18px;font-size:13.5px;margin-left:auto}
+  #menu-btn{margin-left:8px}
+  #possib{display:none}
+  .pilha{gap:8px}
+  .bloco{flex:1 1 calc(50% - 8px)}
+}
+@media(max-width:400px){ .eu b{font-size:13.5px} .topo .btn-topo{padding:10px 14px;font-size:12.5px} }
 </style>
 </head>
 <body>
 <div id="progresso"></div>
 
+<!-- ===================== CABEÇALHO FIXO ===================== -->
 <header>
   <div class="wrap topo">
-    <a href="#inicio" class="marca" aria-label="Marco Antônio, corretor de imóveis">
-      <img src="img/logo-ma.png" alt="" width="50" height="50">
-      <span><b>Marco Antônio</b><small>CRECI 19644</small></span>
+    <a href="#inicio" class="eu" aria-label="Marco Antônio, corretor de imóveis">
+      <img src="img/marco-rosto.jpg" alt="" width="46" height="46">
+      <span><b>Marco Antônio</b><small>Seu corretor em Sinop – MT 👋</small></span>
     </a>
     <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
     <nav id="nav">
-      <a href="#simulador">Simulador</a>
-      <a href="#programa">Minha Casa Minha Vida</a>
-      <a href="#jornada">Como funciona</a>
+      <a href="#quem">Quem sou</a>
+      <a href="#mcmv">Minha Casa Minha Vida</a>
       <a href="#imoveis" class="nav-imoveis" hidden>Imóveis</a>
-      <a href="#marco">Quem sou</a>
+      <a href="#historias" class="nav-historias" hidden>Clientes</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn btn-zap" data-wa="Oi, Marco! Vim pelo seu site e quero fazer a simulação gratuita." data-o="topo">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg>
-      WhatsApp
-    </a>
+    <a href="#possibilidades" class="btn btn-ouro btn-topo">Simular grátis</a>
   </div>
 </header>
 
-<!-- ===================== HERO ===================== -->
+<main>
+<!-- ===================== 1. HERO ===================== -->
 <section id="inicio" class="hero">
   <div class="fundo" aria-hidden="true">
     <div class="blob b1" data-px="26"></div>
     <div class="blob b2" data-px="-20"></div>
     <div class="blob b3" data-px="16"></div>
-    <div class="grade"></div>
-    <div class="ruido"></div>
+    <div class="grade"></div><div class="ruido"></div>
   </div>
 
   <div class="wrap hero-grid">
@@ -504,26 +597,20 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
         <span class="linha"><span style="--d:360ms">Conquiste o seu.</span></span>
       </h1>
       <p class="sub rv" style="--d:520ms">
-        Sou <b>Marco Antônio</b>, corretor em Sinop e região. Ajudo famílias a sair do aluguel pelo
-        <b>Minha Casa Minha Vida</b> — com subsídio do governo, juros reduzidos e acompanhamento
-        da primeira simulação até a entrega das chaves.
+        Descubra como conquistar seu imóvel em <b>Sinop e região</b> pelo Minha Casa Minha Vida,
+        com juros reduzidos, subsídios do governo e possibilidade de entrada
+        <b class="ouro">perto de zero</b>.
       </p>
       <div class="acoes rv" style="--d:640ms">
-        <a href="#simulador" class="btn btn-ouro magn">
+        <a href="#possibilidades" class="btn btn-ouro magn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M9 7h6M9 11h6M9 15h3"/><rect x="4" y="3" width="16" height="18" rx="2.5"/></svg>
-          Simular meu financiamento
+          Descobrir minhas possibilidades
         </a>
         <a class="btn btn-vidro magn" data-wa="Oi, Marco! Vim pelo seu site e quero fazer a simulação gratuita do Minha Casa Minha Vida." data-o="hero">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg>
-          Falar no WhatsApp
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg> Falar no WhatsApp
         </a>
       </div>
-      <div class="mini rv" style="--d:760ms">
-        <div><b>19644</b><span>CRECI ativo</span></div>
-        <div><b data-conta="55" data-pre="R$ " data-pos=" mil">R$ 0 mil</b><span>de subsídio federal</span></div>
-        <div><b>360x</b><span>até 30 anos pra pagar</span></div>
-        <div><b>R$ 0</b><span>pela minha assessoria</span></div>
-      </div>
+
     </div>
 
     <div class="hero-foto rv-s" style="--d:300ms">
@@ -548,6 +635,27 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
   </div>
 </section>
 
+<!-- ===================== FAIXA DE RENDA ===================== -->
+<section class="banda-renda">
+  <div class="wrap fr-grid">
+    <div class="fr-ctrl">
+      <label for="rendaTeaser">Quanto sua família ganha por mês?</label>
+      <output class="v" id="teaserVal">R$ 3.000</output>
+      <input type="range" id="rendaTeaser" min="1200" max="13000" step="100" value="3000"
+             aria-label="Renda bruta familiar mensal">
+      <div class="faixas" id="teaserFaixas">
+        <span>Faixa 1</span><span>Faixa 2</span><span>Faixa 3</span><span>Faixa 4</span>
+      </div>
+    </div>
+    <div class="fr-res">
+      <h3>Possibilidade de subsídio</h3>
+      <p id="teaserResumo">—</p>
+      <a href="#possibilidades" class="ir">Ver o que isso já alcança
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== FAIXA ===================== -->
 <div class="faixa" aria-hidden="true">
   <div class="faixa-in">
@@ -560,25 +668,74 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
   </div>
 </div>
 
-<!-- ===================== SIMULADOR ===================== -->
-<section id="simulador" class="sec">
+<!-- ===================== 2. QUEM SOU EU ===================== -->
+<section id="quem" class="sec">
+  <div class="fundo" aria-hidden="true"><div class="blob b2" style="opacity:.18;left:-22%;bottom:-30%"></div></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="eyebrow rv">Quem sou eu?</span>
+
+    <div class="quem" style="margin-top:30px">
+      <div class="sobre-foto rv-s">
+        <img src="img/marco-sobre.jpg" alt="Marco Antônio, corretor de imóveis em Sinop – MT" width="900" height="900" loading="lazy">
+        <div class="crachá">
+          <img src="img/logo-ma.png" alt="" width="42" height="42">
+          <span><b>Marco Antônio</b><span>CRECI 19644 · Sinop – MT</span></span>
+        </div>
+      </div>
+
+      <div class="quem-txt">
+        <p class="ola rv">Prazer, eu sou o Marco Antônio! Que bom ter você por aqui. 👋</p>
+        <p class="rv" style="--d:80ms">Sou corretor de imóveis em <b>Sinop – MT</b> e atendo toda a região.
+          Meu foco é um só: ajudar famílias a conquistarem a casa própria pelo
+          <b>Minha Casa Minha Vida</b>.</p>
+        <p class="rv" style="--d:140ms">Meu trabalho é acompanhar você em todas as etapas — da simulação do
+          financiamento, passando pela escolha do imóvel e pela análise na Caixa, até a entrega das chaves.
+          Você não precisa entender de financiamento nem ter tudo planejado antes de me chamar.</p>
+        <p class="rv" style="--d:200ms">Se você paga aluguel e sonha em sair dele, ou só quer entender quanto
+          consegue financiar, é por aí que a gente começa. A simulação é gratuita e sem compromisso nenhum.</p>
+        <p class="rv" style="--d:260ms">Mais do que comprar um imóvel, a gente está falando de um lugar para
+          chamar de seu e construir histórias. Vai ser um prazer fazer parte da sua.</p>
+
+        <div class="acoes rv" style="--d:320ms">
+          <a class="btn btn-zap magn" data-wa="Oi, Marco! Vi seu site e queria conversar sobre sair do aluguel." data-o="quem">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg> Falar com o Marco
+          </a>
+          <a href="#possibilidades" class="btn btn-vidro magn">Ver minhas possibilidades</a>
+        </div>
+
+        <div class="meus-numeros rv" style="--d:380ms">
+          <h3>Meus números</h3>
+          <div class="grid-num" id="gridNumeros">
+            <div><b>19644</b><span>esse é o meu CRECI :)</span></div>
+            <div><b>Sinop</b><span>MT — e toda a região que eu atendo</span></div>
+            <div><b data-conta="55" data-pre="R$ " data-pos=" mil">R$ 0 mil</b><span>de subsídio federal no programa</span></div>
+            <div><b>R$ 0</b><span>é o que você paga pela minha assessoria</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. O QUE É POSSÍVEL COM A SUA RENDA ===================== -->
+<section id="possibilidades" class="sec" style="background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 50%,var(--ink) 100%)">
   <div class="fundo" aria-hidden="true"><div class="grade" style="opacity:.16"></div></div>
   <div class="wrap" style="position:relative;z-index:2">
-    <span class="eyebrow rv">Simulador rápido</span>
-    <h2 class="t-sec rv" style="--d:80ms">O que a sua renda <span class="ouro">já alcança</span> hoje?</h2>
-    <p class="sub rv" style="--d:160ms">Arraste a barra e veja na hora o tamanho do imóvel que entra no seu bolso,
-      quanto o governo entra junto e quanto fica a parcela. Leva 10 segundos e não pede nenhum dado seu.</p>
+    <span class="eyebrow rv">Simulador</span>
+    <h2 class="t-sec rv" style="--d:80ms">O que é possível com <span class="ouro">a sua renda</span>?</h2>
+    <p class="sub rv" style="--d:160ms">Resposta na hora, sem CPF e sem cadastro. Você vê seu enquadramento
+      aqui e eu sigo de graça com você no WhatsApp.</p>
 
     <div class="sim">
-      <!-- controles -->
       <div class="card-vidro rv-x" style="--d:120ms">
         <div class="campo">
-          <label for="renda">Renda bruta da família, por mês</label>
+          <label for="renda">Renda da família por mês</label>
           <output class="renda-val" id="rendaVal">R$ 3.000</output>
           <div class="renda-faixa" id="rendaFaixa">Faixa 2</div>
           <input type="range" id="renda" min="1200" max="13000" step="100" value="3000"
                  aria-label="Renda bruta familiar mensal">
           <div class="escala"><span>R$ 1.200</span><span>R$ 13.000</span></div>
+          <p style="font-size:12.5px;color:var(--tx-f);margin-top:10px">Some a renda bruta de quem vai comprar com você.</p>
         </div>
 
         <div class="campo">
@@ -598,7 +755,6 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
         </div>
       </div>
 
-      <!-- resultado -->
       <div class="card-vidro resultado rv-x" style="--d:240ms">
         <div class="res-topo">
           <small>Você pode buscar um imóvel de até</small>
@@ -631,226 +787,195 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
         </div>
 
         <a class="btn btn-zap magn" id="btnSim" style="width:100%;margin-top:24px" data-o="simulador">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg>
-          Quero a simulação oficial, de graça
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg> Receber minha simulação gratuita
         </a>
         <p class="aviso">
-          Conta de padeiro, não é proposta. Os valores reais saem da análise da Caixa e dependem de
-          renda comprovada, idade, score e do imóvel escolhido. Regras conferidas em <span id="conferido">—</span>.
+          Estimativa de enquadramento, não é aprovação de crédito. Os valores reais saem da análise da Caixa
+          e dependem de renda comprovada, idade, score e do imóvel escolhido. O site não guarda nada do que
+          você digita. Regras conferidas em <span id="conferido">—</span>.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== PROGRAMA ===================== -->
-<section id="programa" class="sec claro">
+<!-- ===================== 4. MINHA CASA MINHA VIDA ===================== -->
+<section id="mcmv" class="sec claro">
   <div class="wrap">
-    <span class="eyebrow rv">Minha Casa Minha Vida</span>
-    <h2 class="t-sec rv" style="--d:80ms">Quatro coisas que <span class="ouro">quase ninguém</span> te conta.</h2>
-    <p class="sub rv" style="--d:160ms">O programa é cheio de sigla e letra miúda. Aqui está o que de fato muda
-      o valor que você paga por mês.</p>
+    <span class="eyebrow rv">O programa</span>
+    <h2 class="t-sec rv" style="--d:80ms">Minha Casa Minha Vida, <span class="ouro">direto ao ponto</span>.</h2>
+    <p class="intro-mcmv rv" style="--d:160ms">É o programa do Governo Federal que facilita a compra da casa
+      própria, com juros menores que os do mercado e, conforme a renda, um subsídio que reduz o valor
+      financiado. Vale para famílias que ganham até R$ 13 mil por mês.</p>
 
     <div class="cards">
-      <article class="card tilt rv" style="--d:0ms">
+      <article class="card tilt rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div style="font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-l);margin-bottom:2px">até</div>
         <div class="valor">R$ 55 mil</div>
-        <h3>Subsídio da União</h3>
-        <p>Dinheiro do Governo Federal que abate direto no valor do imóvel. Não é empréstimo e não volta —
-          some da sua dívida. Vale para renda familiar de até R$ 5.000.</p>
+        <h3>Subsídio do Governo Federal</h3>
+        <p>Um desconto que você não devolve em parcelas. Para renda de até R$ 5 mil, e o valor varia
+          conforme a renda, a cidade e o imóvel.</p>
       </article>
 
       <article class="card tilt rv" style="--d:100ms">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M10 21v-6h4v6"/></svg></div>
-        <div class="valor">+ R$ 25 mil</div>
-        <h3>SER Família Habitação</h3>
-        <p>O Governo de Mato Grosso entra por cima do subsídio federal. Sinop se enquadra, e os dois
-          somados derrubam bastante a entrada e a parcela.</p>
+        <div style="font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-l);margin-bottom:2px">até</div>
+        <div class="valor">R$ 25 mil</div>
+        <h3>Subsídio do Governo de Mato Grosso</h3>
+        <p>Pelo SER Família Habitação, direto na entrada, em empreendimentos participantes. Sinop se
+          enquadra, e o valor muda conforme a renda.</p>
       </article>
 
       <article class="card tilt rv" style="--d:200ms">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M2.5 10.5h19M6.5 15h4"/></svg></div>
+        <div style="font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-l);margin-bottom:2px">e ainda</div>
         <div class="valor">Seu FGTS</div>
-        <h3>Aquele saldo parado</h3>
-        <p>Três anos de carteira assinada, somados ao longo da vida, já te dão juros menores e liberam o
-          FGTS para usar como entrada. Muita gente tem e não sabe.</p>
-      </article>
-
-      <article class="card tilt rv" style="--d:300ms">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><circle cx="12" cy="12" r="9.5"/></svg></div>
-        <div class="valor">Quase zero</div>
-        <h3>A entrada que sobra</h3>
-        <p>Junte subsídio federal, subsídio estadual e FGTS: em muitos casos a entrada que resta cabe no
-          parcelamento com a construtora. É assim que a conta fecha.</p>
+        <h3>Aquele saldo também conta</h3>
+        <p>Três anos de carteira assinada, somados ao longo da vida, ajudam a reduzir a entrada e ainda
+          abrem caminho para uma taxa de juros menor. Eu confiro isso com você.</p>
       </article>
     </div>
-  </div>
-</section>
 
-<!-- ===================== JORNADA ===================== -->
-<section id="jornada" class="sec claro" style="padding-top:0">
-  <div class="wrap">
-    <span class="eyebrow rv">Como funciona</span>
-    <h2 class="t-sec rv" style="--d:80ms">Da primeira conversa até <span class="ouro">a chave na mão</span>.</h2>
-    <p class="sub rv" style="--d:160ms">Você não escolhe só um imóvel. Escolhe quem vai estar do seu lado
-      em cada etapa — inclusive nas chatas.</p>
-
-    <div class="jornada" id="jornadaLista">
-      <div class="trilho" aria-hidden="true"><i id="trilhoFill"></i></div>
-      <div class="passo rv" style="--d:0ms"><div class="num">1</div><div>
-        <h3>A conversa</h3>
-        <p>Você me manda uma mensagem. Eu pergunto o básico: quanto a família ganha, quem vai entrar
-          no contrato, se já teve financiamento. Sem formulário e sem enrolação.</p>
-        <span class="tag">Mesmo dia</span>
-      </div></div>
-      <div class="passo rv" style="--d:90ms"><div class="num">2</div><div>
-        <h3>A simulação</h3>
-        <p>Levanto subsídio federal, subsídio de Mato Grosso, FGTS e taxa que você alcança. Você descobre
-          o teto real do seu imóvel antes de se apaixonar por um que não cabe.</p>
-        <span class="tag">Gratuita</span>
-      </div></div>
-      <div class="passo rv" style="--d:180ms"><div class="num">3</div><div>
-        <h3>A escolha</h3>
-        <p>Com o número na mão, a gente visita o que faz sentido em Sinop e região. Comparo planta,
-          localização, prazo de obra e o que você realmente vai usar no dia a dia.</p>
-        <span class="tag">Sem pressa</span>
-      </div></div>
-      <div class="passo rv" style="--d:270ms"><div class="num">4</div><div>
-        <h3>A análise na Caixa</h3>
-        <p>Monto a pasta, protocolo e acompanho. Se faltar documento ou travar alguma coisa, você fica
-          sabendo por mim antes de virar problema.</p>
-        <span class="tag">Eu cuido</span>
-      </div></div>
-      <div class="passo rv" style="--d:360ms"><div class="num">5</div><div>
-        <h3>As chaves</h3>
-        <p>Assinatura, registro e aquela foto na porta. É a parte que eu mais gosto do trabalho.</p>
-        <span class="tag">O objetivo</span>
-      </div></div>
+    <div class="zero rv">
+      <h3>Como a entrada pode chegar perto de zero</h3>
+      <p>Cada parte cobre um pedaço da entrada. Quanto mais delas você tiver, menos sobra para pagar do bolso.</p>
+      <div class="pilha">
+        <div class="bloco b-a"><b>Subsídios</b><span>União + Governo de MT</span></div>
+        <div class="bloco b-b"><b>FGTS</b><span>o saldo que você já tem</span></div>
+        <div class="bloco b-c"><b>Desconto da construtora</b><span>negociado na proposta</span></div>
+        <div class="bloco b-d"><b>Entrada perto de zero</b><span>e o que sobrar, parcelado</span></div>
+      </div>
+      <p class="nota">Depende do seu perfil, da análise de crédito, do imóvel e das condições do momento —
+        não vale para todos os casos. Meu papel é entender a sua realidade e descobrir quais dessas partes
+        você já tem na mão.</p>
     </div>
   </div>
 </section>
 
-<!-- ===================== SOBRE ===================== -->
-<section id="marco" class="sec">
-  <div class="fundo" aria-hidden="true"><div class="blob b2" style="opacity:.2;left:-20%;bottom:-30%"></div></div>
-  <div class="wrap sobre" style="position:relative;z-index:2">
-    <div class="sobre-foto rv-s">
-      <img src="img/marco-sobre.jpg" alt="Marco Antônio, corretor de imóveis em Sinop – MT" width="900" height="900" loading="lazy">
-      <div class="crachá">
-        <img src="img/logo-ma.png" alt="" width="42" height="42">
-        <span><b>Marco Antônio</b><span>CRECI 19644 · Sinop – MT</span></span>
-      </div>
-    </div>
-
-    <div>
-      <span class="eyebrow rv">Prazer, eu sou o Marco</span>
-      <h2 class="t-sec rv" style="--d:80ms">Gente que tem pressa <span class="ouro">merece resposta</span>.</h2>
-      <p class="sub rv" style="--d:160ms">
-        Sou corretor de imóveis em Sinop – MT e atendo toda a região. Meu foco é um só: colocar
-        família na casa própria pelo Minha Casa Minha Vida.
-      </p>
-      <p class="sub rv" style="--d:220ms;margin-top:16px">
-        Acompanho você em todas as etapas — da simulação do financiamento, passando pela escolha do
-        imóvel e pela análise na Caixa, até a entrega das chaves. Se você paga aluguel e quer entender
-        quanto consegue financiar, a simulação é gratuita e sem compromisso nenhum.
-      </p>
-
-      <div class="selos rv" style="--d:300ms" id="selosConfianca">
-        <span class="pil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> CRECI 19644 ativo</span>
-        <span class="pil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> Sinop – MT e região</span>
-        <span class="pil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5"/></svg> Minha Casa Minha Vida</span>
-        <span class="pil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Simulação no mesmo dia</span>
-      </div>
-
-      <div class="numeros rv" style="--d:380ms" id="numeros" hidden></div>
-
-      <div class="acoes rv" style="--d:440ms">
-        <a class="btn btn-zap magn" data-wa="Oi, Marco! Vi seu site e queria conversar sobre sair do aluguel." data-o="sobre">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg>
-          Falar com o Marco
-        </a>
-        <a class="btn btn-vidro magn" id="linkInsta" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>
-          Ver o Instagram
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== IMÓVEIS (some se vazio) ===================== -->
+<!-- ===================== 5. IMÓVEIS (some se vazio) ===================== -->
 <section id="imoveis" class="sec" hidden>
   <div class="wrap">
     <span class="eyebrow rv">Em Sinop e região</span>
     <h2 class="t-sec rv" style="--d:80ms">Imóveis para <span class="ouro">comparar com calma</span>.</h2>
-    <p class="sub rv" style="--d:160ms">Sem corrida e sem vendedor no seu pé. Olhe o que tem, e me chame no que fizer sentido.</p>
+    <p class="sub rv" style="--d:160ms">Sem corrida e sem vendedor no seu pé. Olhe o que tem e me chame no
+      que fizer sentido para você.</p>
     <div class="imoveis" id="listaImoveis"></div>
   </div>
 </section>
 
-<!-- ===================== DEPOIMENTOS (some se vazio) ===================== -->
+<!-- ===================== 6. HISTÓRIAS (some se vazio) ===================== -->
 <section id="historias" class="sec claro" hidden>
   <div class="wrap">
-    <span class="eyebrow rv">Histórias</span>
-    <h2 class="t-sec rv" style="--d:80ms">Eles também achavam que <span class="ouro">não ia dar</span>.</h2>
+    <span class="eyebrow rv">Clientes</span>
+    <h2 class="t-sec rv" style="--d:80ms">Eles também achavam que <span class="ouro">não iam conseguir</span>...</h2>
+    <p class="sub rv" style="--d:160ms">Muita gente acha que precisa ganhar mais, juntar muito dinheiro ou
+      esperar o momento certo. Com a orientação certa, descobriram que já dava para começar.</p>
     <div class="depos" id="listaDepos"></div>
   </div>
 </section>
 
-<!-- ===================== FAQ ===================== -->
-<section id="duvidas" class="sec claro">
+<!-- ===================== 7. QUEM VAI ESTAR COM VOCÊ ===================== -->
+<section id="jornada" class="sec claro">
   <div class="wrap">
-    <span class="eyebrow rv">Dúvidas</span>
-    <h2 class="t-sec rv" style="--d:80ms">As perguntas que eu <span class="ouro">mais escuto</span>.</h2>
+    <span class="eyebrow rv">Como funciona</span>
+    <h2 class="t-sec rv" style="--d:80ms">Você não escolhe só um imóvel.
+      <span class="ouro">Escolhe quem vai estar com você</span>.</h2>
+    <p class="sub rv" style="--d:160ms">Conduzo cada pessoa com transparência, do primeiro oi até a entrega
+      das chaves. O atendimento é comigo — presencial em Sinop ou por videochamada, no horário que der certo
+      para você.</p>
 
-    <div class="faq">
-      <details class="q rv"><summary>Preciso ter entrada para comprar?<span class="mais"></span></summary>
-        <div class="resp"><div><p>Quase sempre sim, mas bem menos do que as pessoas imaginam. O subsídio do Governo Federal,
-          o SER Família Habitação do Governo de Mato Grosso e o seu FGTS abatem boa parte. O que sobra, em muitos
-          empreendimentos, dá para parcelar direto com a construtora até a entrega. Zero entrada existe, mas depende
-          da sua faixa de renda e do imóvel — por isso a simulação vem primeiro.</p></div></div>
-      </details>
+    <div class="jornada" id="jornadaLista">
+      <div class="trilho" aria-hidden="true"><i id="trilhoFill"></i></div>
+      <div class="passo rv"><div class="num">1</div><div>
+        <h3>Conversa</h3>
+        <p>Entendo a sua realidade, quanto a família ganha, quem entra no contrato e a região de Sinop
+          onde você quer morar. Sem formulário e sem enrolação.</p>
+        <span class="tag">Mesmo dia</span>
+      </div></div>
+      <div class="passo rv" style="--d:90ms"><div class="num">2</div><div>
+        <h3>Simulação</h3>
+        <p>Vemos entrada, FGTS, subsídio federal, SER Família Habitação e todos os custos. Você descobre
+          o teto real do seu imóvel antes de se apaixonar por um que não cabe.</p>
+        <span class="tag">Gratuita</span>
+      </div></div>
+      <div class="passo rv" style="--d:180ms"><div class="num">3</div><div>
+        <h3>Escolha</h3>
+        <p>Comparamos e visitamos os que fazem sentido. Olho planta, localização, prazo de obra e o que
+          você realmente vai usar no dia a dia.</p>
+        <span class="tag">Sem pressa</span>
+      </div></div>
+      <div class="passo rv" style="--d:270ms"><div class="num">4</div><div>
+        <h3>Análise e contrato</h3>
+        <p>Organizo os documentos, protocolo e acompanho. O banco avalia e você assina entendendo tudo.
+          Se travar alguma coisa, você sabe por mim antes de virar problema.</p>
+        <span class="tag">Eu cuido</span>
+      </div></div>
+      <div class="passo rv" style="--d:360ms"><div class="num">5</div><div>
+        <h3>Chaves</h3>
+        <p>Sigo com você até a entrega do seu lar. Assinatura, registro e aquela foto na porta — é a parte
+          que eu mais gosto do trabalho.</p>
+        <span class="tag">O objetivo</span>
+      </div></div>
+    </div>
 
-      <details class="q rv" style="--d:60ms"><summary>Estou com o nome sujo. Dá para financiar?<span class="mais"></span></summary>
-        <div class="resp"><div><p>Restrição no nome trava a aprovação na Caixa, mas raramente é o fim da linha. Em muitos casos
-          a dívida é pequena, já prescreveu ou pode ser negociada em algumas semanas. Também existe a possibilidade de
-          usar a renda de um cônjuge ou compor renda com outra pessoa. Me mande uma mensagem que eu te digo o caminho
-          mais curto para o seu caso.</p></div></div>
-      </details>
-
-      <details class="q rv" style="--d:120ms"><summary>Sou autônomo ou MEI. Consigo comprovar renda?<span class="mais"></span></summary>
-        <div class="resp"><div><p>Consegue. A Caixa aceita extrato bancário, DECORE feita por contador, declaração de imposto de
-          renda e movimentação do MEI. O segredo é organizar isso antes de protocolar, porque renda mal comprovada
-          derruba o valor aprovado. Essa é uma das partes em que eu mais ajudo.</p></div></div>
-      </details>
-
-      <details class="q rv" style="--d:180ms"><summary>O subsídio do governo tem que ser devolvido?<span class="mais"></span></summary>
-        <div class="resp"><div><p>Não. O subsídio é um desconto no valor do imóvel, não um empréstimo. Ele abate a dívida e some
-          dali. O compromisso é usar o imóvel como moradia e respeitar o prazo de carência antes de vender — regra
-          normal do programa, que eu explico direitinho na hora do contrato.</p></div></div>
-      </details>
-
-      <details class="q rv" style="--d:240ms"><summary>Quanto tempo leva do começo até a chave?<span class="mais"></span></summary>
-        <div class="resp"><div><p>A parte burocrática — simulação, documentos, análise e assinatura — costuma levar de 30 a 60 dias
-          quando a documentação está em dia. Depois disso depende do imóvel: se já estiver pronto, a chave sai logo após
-          o registro. Se estiver em obra, segue o cronograma da construtora.</p></div></div>
-      </details>
-
-      <details class="q rv" style="--d:300ms"><summary>Já tenho imóvel no meu nome. Posso usar o programa?<span class="mais"></span></summary>
-        <div class="resp"><div><p>O Minha Casa Minha Vida é feito para quem não tem imóvel próprio e nunca recebeu subsídio
-          habitacional. Se você já tem, normalmente não entra no programa — mas existem outras linhas de financiamento
-          com condições boas. Me chame que eu te mostro o que serve.</p></div></div>
-      </details>
-
-      <details class="q rv" style="--d:360ms"><summary>Quanto eu pago pelo seu trabalho?<span class="mais"></span></summary>
-        <div class="resp"><div><p>Nada. A comissão do corretor normalmente é paga pela construtora ou pelo vendedor quando a venda
-          se concretiza. Para você, simulação, visitas, montagem da pasta e acompanhamento na Caixa não têm custo nenhum.</p></div></div>
-      </details>
+    <div class="acoes rv" style="margin-top:40px">
+      <a class="btn btn-zap magn" data-wa="Oi, Marco! Quero ser atendido por você. Pode me ajudar a sair do aluguel?" data-o="jornada">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg> Quero ser atendido pelo Marco
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ===================== CTA FINAL ===================== -->
+<!-- ===================== 8. DÚVIDAS ===================== -->
+<section id="duvidas" class="sec claro" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow rv">Dúvidas</span>
+    <h2 class="t-sec rv" style="--d:80ms">Perguntas que eu <span class="ouro">mais escuto</span>.</h2>
+    <p class="sub rv" style="--d:160ms">Não tem pergunta boba. Se a sua não estiver aqui, me chama no WhatsApp.</p>
+
+    <div class="faq">
+      <details class="q rv"><summary>Minha renda é baixa. Nem adianta tentar, né?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Adianta, sim. Quanto menor a renda, maiores costumam ser os benefícios do programa — o subsídio federal e o do Governo de Mato Grosso são justamente maiores nas faixas iniciais. E dá para somar a sua renda com a do cônjuge, da mãe ou de um irmão que entre no contrato.</p></div></div>
+      </details>
+
+      <details class="q rv" style="--d:60ms"><summary>Preciso ter entrada para comprar?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Quase sempre sim, mas bem menos do que as pessoas imaginam. O subsídio federal, o SER Família Habitação e o seu FGTS abatem boa parte. O que sobra, em muitos empreendimentos, dá para parcelar direto com a construtora até a entrega. Entrada perto de zero existe, mas depende da sua faixa de renda e do imóvel — por isso a simulação vem primeiro.</p></div></div>
+      </details>
+
+      <details class="q rv" style="--d:120ms"><summary>Trabalho por conta própria. Complica?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Complica menos do que você pensa. Sem holerite, a Caixa olha extrato bancário, DECORE feita por contador, declaração de imposto de renda e movimentação do MEI. O segredo é organizar isso antes de protocolar, porque renda mal comprovada derruba o valor aprovado. Eu te mostro exatamente o que separar.</p></div></div>
+      </details>
+
+      <details class="q rv" style="--d:180ms"><summary>Meu nome está sujo. E agora?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Respira. Restrição no nome costuma travar a aprovação, mas raramente acaba com o sonho. Muitas vezes a dívida é pequena, já prescreveu ou pode ser negociada em poucas semanas. Também dá para usar a renda de outra pessoa no contrato. Vemos o que resolver primeiro e já deixamos o caminho pronto.</p></div></div>
+      </details>
+
+      <details class="q rv" style="--d:240ms"><summary>E se a parcela apertar o meu mês?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Então não é o imóvel certo. Antes de assinar, a gente coloca os seus gastos na mesa e procura algo que deixe você dormir tranquilo. Prefiro perder uma venda a colocar uma família numa parcela que não cabe.</p></div></div>
+      </details>
+
+      <details class="q rv" style="--d:300ms"><summary>Tenho FGTS. Posso usar?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Na maioria dos casos, sim. Ele pode entrar na entrada, reduzir o valor financiado e ainda te dar uma taxa de juros menor, se você somar três anos de carteira assinada ao longo da vida. Me chama que eu confiro as regras para o seu caso.</p></div></div>
+      </details>
+
+      <details class="q rv" style="--d:360ms"><summary>O subsídio do governo tem que ser devolvido?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Não. O subsídio é um desconto no valor do imóvel, não um empréstimo. Ele abate a dívida e some dali. O compromisso é usar o imóvel como moradia e respeitar o prazo de carência antes de vender — regra normal do programa, que eu explico direitinho na hora do contrato.</p></div></div>
+      </details>
+
+      <details class="q rv" style="--d:420ms"><summary>Tem algum custo que ninguém conta?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Eu conto. Além da parcela, pode ter documentação (ITBI e registro), taxas do banco, juros durante a obra e condomínio. Você vê tudo antes de assinar qualquer coisa — sem surpresa depois.</p></div></div>
+      </details>
+
+      <details class="q rv" style="--d:480ms"><summary>Quanto eu pago pelo seu trabalho?<span class="mais"></span></summary>
+        <div class="resp"><div><p>Nada. A comissão do corretor normalmente é paga pela construtora ou pelo vendedor quando a venda se concretiza. Para você, simulação, visitas, montagem da pasta e acompanhamento na Caixa não têm custo nenhum.</p></div></div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. FECHO ===================== -->
 <section id="contato" class="sec">
   <div class="fundo" aria-hidden="true">
     <div class="grade"></div>
@@ -862,19 +987,22 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
       <span class="eyebrow rv" style="color:var(--gold-l);border-color:rgba(255,246,236,.26);background:rgba(255,246,236,.08)">Vamos tirar do papel</span>
       <h2 class="rv" style="--d:80ms">Talvez seja <span class="ouro">mais fácil</span> do que você imaginava.</h2>
       <p class="sub rv" style="--d:160ms;margin-inline:auto;color:rgba(255,246,236,.85)">
-        Me manda uma mensagem contando quanto a sua família ganha por mês. Eu volto com a sua
-        simulação — de graça, sem compromisso e sem ninguém te ligando dez vezes.
+        A simulação é gratuita e você decide no seu tempo. Me manda uma mensagem contando quanto a sua
+        família ganha por mês — eu volto com os seus números.
       </p>
       <div class="acoes rv" style="--d:260ms;justify-content:center">
-        <a class="btn btn-ouro magn" style="font-size:16.5px;padding:19px 38px"
+        <a href="#possibilidades" class="btn btn-ouro magn" style="font-size:16.5px;padding:19px 38px">
+          Descobrir minhas possibilidades
+        </a>
+        <a class="btn btn-vidro magn" style="font-size:16.5px;padding:19px 34px"
            data-wa="Oi, Marco! Quero sair do aluguel. Pode fazer a minha simulação?" data-o="cta-final">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg>
-          Quero minha simulação gratuita
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg> Falar no WhatsApp
         </a>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <!-- ===================== RODAPÉ ===================== -->
 <footer class="rodape">
@@ -890,10 +1018,10 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
       </div>
       <div>
         <h4>Navegar</h4>
-        <a href="#simulador">Simulador</a>
-        <a href="#programa">Minha Casa Minha Vida</a>
+        <a href="#quem">Quem sou</a>
+        <a href="#possibilidades">Simular grátis</a>
+        <a href="#mcmv">Minha Casa Minha Vida</a>
         <a href="#jornada">Como funciona</a>
-        <a href="#marco">Quem sou</a>
         <a href="#duvidas">Dúvidas</a>
       </div>
       <div>
@@ -911,9 +1039,9 @@ footer.rodape{background:var(--ink);padding:60px 0 40px;border-top:1px solid var
   </div>
 </footer>
 
+<a href="#possibilidades" id="possib">Minhas possibilidades</a>
 <a id="fab" data-wa="Oi, Marco! Vim pelo seu site e quero fazer a simulação gratuita." data-o="flutuante" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg>
-  <span>Falar no WhatsApp</span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2m0 1.7a8.3 8.3 0 016.9 12.9l-.2.3.7 2.6-2.7-.7-.3.2A8.3 8.3 0 1112 3.7"/></svg><span>Falar no WhatsApp</span>
 </a>
 
 <script src="dados.js"></script>
@@ -932,7 +1060,7 @@ const wa = txt => `https://wa.me/${CONFIG.whatsapp}?text=` +
 $$('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 
 const urlInsta = 'https://www.instagram.com/' + CONFIG.instagram;
-['#linkInsta', '#rodInsta'].forEach(s => { const e = $(s); if (e) e.href = urlInsta; });
+const ri = $('#rodInsta'); if (ri) ri.href = urlInsta;
 if (CONFIG.email) { const m = $('#rodMail'); m.hidden = false; m.href = 'mailto:' + CONFIG.email; m.textContent = CONFIG.email; }
 $('#ano').textContent = new Date().getFullYear();
 $('#conferido').textContent = MCMV.conferido;
@@ -943,18 +1071,17 @@ const olho = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
 const observar = () => $$('.rv:not(.on), .rv-x:not(.on), .rv-s:not(.on)').forEach(el => olho.observe(el));
 observar();
-
-/* título do hero: revela assim que carrega */
 addEventListener('load', () => setTimeout(() => $('#h1').classList.add('on'), 120));
 setTimeout(() => $('#h1').classList.add('on'), 700);
 
-/* ---------- topo, barra de progresso, botão flutuante ---------- */
-const cab = $('header'), fab = $('#fab'), prog = $('#progresso');
+/* ---------- topo, progresso, flutuantes ---------- */
+const cab = $('header'), fab = $('#fab'), possib = $('#possib'), prog = $('#progresso');
 let ticking = false;
 const aoRolar = () => {
   const y = scrollY;
   cab.classList.toggle('fixo', y > 40);
   fab.classList.toggle('on', y > 560);
+  possib.classList.toggle('on', y > 620);
   const alt = document.documentElement.scrollHeight - innerHeight;
   prog.style.width = (alt > 0 ? (y / alt) * 100 : 0) + '%';
   trilho();
@@ -964,26 +1091,19 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 
 /* ---------- menu mobile ---------- */
 const bt = $('#menu-btn');
-bt.onclick = () => {
-  const aberto = document.body.classList.toggle('menu-on');
-  bt.setAttribute('aria-expanded', aberto);
-};
+bt.onclick = () => { const a = document.body.classList.toggle('menu-on'); bt.setAttribute('aria-expanded', a); };
 $$('#nav a').forEach(a => a.onclick = () => { document.body.classList.remove('menu-on'); bt.setAttribute('aria-expanded', false); });
 
-/* ---------- parallax (mouse + scroll) ---------- */
+/* ---------- parallax ---------- */
 if (!calmo) {
   const alvos = $$('[data-px]');
   let mx = 0, my = 0;
   addEventListener('mousemove', e => {
-    mx = (e.clientX / innerWidth - .5) * 2;
-    my = (e.clientY / innerHeight - .5) * 2;
+    mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2;
   }, { passive: true });
   const loop = () => {
     const sy = scrollY;
-    alvos.forEach(el => {
-      const f = +el.dataset.px;
-      el.style.translate = `${mx * f}px ${my * f + sy * f * .035}px`;
-    });
+    alvos.forEach(el => { const f = +el.dataset.px; el.style.translate = `${mx*f}px ${my*f + sy*f*.035}px`; });
     requestAnimationFrame(loop);
   };
   if (alvos.length) requestAnimationFrame(loop);
@@ -1007,30 +1127,27 @@ const olhoNum = new IntersectionObserver(es => es.forEach(e => {
 const ligarContadores = () => $$('[data-conta]').forEach(e => olhoNum.observe(e));
 ligarContadores();
 
-/* ---------- inclinação 3D nos cards ---------- */
+/* ---------- tilt 3D e botões magnéticos ---------- */
 if (!calmo && matchMedia('(hover:hover)').matches) {
   $$('.tilt').forEach(c => {
     c.addEventListener('mousemove', e => {
       const r = c.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', x * 100 + '%');
-      c.style.setProperty('--my', y * 100 + '%');
-      c.style.transform = `perspective(900px) rotateY(${(x - .5) * 7}deg) rotateX(${(.5 - y) * 7}deg) translateY(-6px)`;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      c.style.transform = `perspective(900px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-6px)`;
     });
     c.addEventListener('mouseleave', () => { c.style.transform = ''; });
   });
-
-  /* ---------- botões magnéticos ---------- */
   $$('.magn').forEach(b => {
     b.addEventListener('mousemove', e => {
       const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .17}px,${(e.clientY - r.top - r.height / 2) * .3 - 3}px)`;
+      b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.17}px,${(e.clientY-r.top-r.height/2)*.3-3}px)`;
     });
     b.addEventListener('mouseleave', () => { b.style.transform = ''; });
   });
 }
 
-/* ---------- linha da jornada ---------- */
+/* ---------- trilha da jornada ---------- */
 const jor = $('#jornadaLista'), fill = $('#trilhoFill'), passos = $$('.passo');
 function trilho() {
   if (!jor) return;
@@ -1041,7 +1158,7 @@ function trilho() {
   passos.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top < marca));
 }
 
-/* ---------- FAQ: fecha os outros ---------- */
+/* ---------- FAQ ---------- */
 $$('.q').forEach(d => d.addEventListener('toggle', () => {
   if (d.open) $$('.q').forEach(o => { if (o !== d) o.open = false; });
 }));
@@ -1051,24 +1168,22 @@ $$('.q').forEach(d => d.addEventListener('toggle', () => {
    ============================================================ */
 const hoje = new Date().toISOString().slice(0, 10);
 const tabela = hoje >= MCMV.virada ? MCMV.jurosDepois : MCMV.jurosAntes;
-const faixaDe = r => MCMV.faixas.find(f => r <= f.ate) || MCMV.faixas[MCMV.faixas.length - 1];
+const faixaIdx = r => { const i = MCMV.faixas.findIndex(f => r <= f.ate); return i < 0 ? MCMV.faixas.length - 1 : i; };
 const degrau = (tab, r) => (tab.find(l => r <= l[0]) || tab[tab.length - 1])[1];
 
-/* subsídio federal: interpolação entre os pontos da escala */
 function subsidioFederal(r) {
   const esc = MCMV.federalEscala;
   if (r > MCMV.federalAte) return 0;
   if (r <= esc[0][0]) return esc[0][1];
   for (let i = 1; i < esc.length; i++) {
     if (r <= esc[i][0]) {
-      const [x0, y0] = esc[i - 1], [x1, y1] = esc[i];
+      const [x0, y0] = esc[i-1], [x1, y1] = esc[i];
       return y0 + (y1 - y0) * (r - x0) / (x1 - x0);
     }
   }
   return 0;
 }
 
-/* números que rolam suavemente */
 const anima = (el, de, para, fmt) => {
   if (calmo) { el.textContent = fmt(para); return; }
   const dur = 650, t0 = performance.now();
@@ -1080,43 +1195,48 @@ const anima = (el, de, para, fmt) => {
   requestAnimationFrame(passo);
 };
 const atual = {};
-const por = (id, valor, fmt = BRL) => {
-  const el = document.getElementById(id);
-  anima(el, atual[id] || 0, valor, fmt);
-  atual[id] = valor;
-};
+const por = (id, valor, fmt = BRL) => { const el = document.getElementById(id); anima(el, atual[id]||0, valor, fmt); atual[id] = valor; };
 
 let cotista = 1;
-const elRenda = $('#renda'), elEntrada = $('#entrada');
+const elRenda = $('#renda'), elEntrada = $('#entrada'), elTeaser = $('#rendaTeaser');
+const marcasFaixa = $$('#teaserFaixas span');
 
 function calcular() {
   const renda = +elRenda.value, entrada = +elEntrada.value;
-  const faixa = faixaDe(renda);
-  const taxa  = (tabela.find(l => renda <= l[0]) || tabela[tabela.length - 1])[cotista ? 1 : 2];
+  const iF = faixaIdx(renda), faixa = MCMV.faixas[iF];
+  const taxa = (tabela.find(l => renda <= l[0]) || tabela[tabela.length-1])[cotista ? 1 : 2];
 
-  const im = Math.pow(1 + taxa / 100, 1 / 12) - 1;
-  const n  = MCMV.prazoMeses;
-  const parcelaMax = renda * MCMV.comprometimento;
-  let financiado = parcelaMax / (1 / n + im);
+  const im = Math.pow(1 + taxa / 100, 1/12) - 1;
+  const n = MCMV.prazoMeses;
+  let financiado = (renda * MCMV.comprometimento) / (1/n + im);
 
   const fed = subsidioFederal(renda);
   const est = renda <= 13000 ? degrau(MCMV.estado, renda) : 0;
   let total = financiado + fed + est + entrada;
 
-  /* respeita o teto de valor do imóvel da faixa */
   const teto = degrau(MCMV.teto, renda);
   if (total > teto) { total = teto; financiado = Math.max(0, teto - fed - est - entrada); }
   const parcela = financiado / n + financiado * im;
 
-  /* escreve */
-  $('#rendaVal').textContent   = BRL(renda);
+  $('#rendaVal').textContent = BRL(renda);
+  $('#teaserVal').textContent = BRL(renda);
   $('#entradaVal').textContent = BRL(entrada) + (entrada >= 60000 ? '+' : '');
   $('#rendaFaixa').textContent = faixa.n + ' · até ' + BRL(faixa.ate) + ' por mês';
-  por('rTotal', total);  por('rFederal', fed);  por('rEstado', est);
+  marcasFaixa.forEach((m, i) => m.classList.toggle('ativa', i === iF));
+
+  /* resumo da faixa de renda, no topo */
+  const juroTxt = taxa.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '% ao ano';
+  $('#teaserResumo').innerHTML = (fed + est) > 0
+    ? `<b>${faixa.n}</b> — até <b>${BRL(fed + est)}</b> de subsídio somando União e Governo de ` +
+      `Mato Grosso, com juros de ${juroTxt}.`
+    : `<b>${faixa.n}</b> — acima da faixa de subsídio, mas com juros de ${juroTxt}, ` +
+      `abaixo do financiamento comum.`;
+
+  por('rTotal', total); por('rFederal', fed); por('rEstado', est);
   por('rEntrada', entrada); por('rFinanciado', financiado); por('rParcela', parcela);
   $('#rJuros').textContent = taxa.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
-  $('#rResumo').textContent = `Estimativa com ${(MCMV.comprometimento * 100)}% da renda na parcela, ` +
-    `${n / 12} anos, tabela SAC${cotista ? ', taxa de cotista do FGTS' : ''}.`;
+  $('#rResumo').textContent = `Estimativa com ${MCMV.comprometimento*100}% da renda na parcela, ` +
+    `${n/12} anos, tabela SAC${cotista ? ', taxa de cotista do FGTS' : ''}.`;
   $('#rBarra').style.width = Math.min(100, (total / 500000) * 100) + '%';
 
   $('#btnSim').href = wa(
@@ -1129,35 +1249,35 @@ function calcular() {
   );
 }
 
-elRenda.addEventListener('input', calcular);
+/* os dois controles de renda andam juntos */
+elTeaser.addEventListener('input', () => { elRenda.value = elTeaser.value; calcular(); });
+elRenda.addEventListener('input', () => { elTeaser.value = elRenda.value; calcular(); });
 elEntrada.addEventListener('input', calcular);
 $$('#cotista button').forEach(b => b.onclick = () => {
   $$('#cotista button').forEach(o => o.setAttribute('aria-pressed', o === b));
-  cotista = +b.dataset.v;
-  calcular();
+  cotista = +b.dataset.v; calcular();
 });
 calcular();
 
 /* ============================================================
-   LISTAS VINDAS DO dados.js
+   LISTAS DO dados.js
    ============================================================ */
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
 if (Array.isArray(NUMEROS) && NUMEROS.length) {
-  $('#selosConfianca').hidden = true;
-  const box = $('#numeros'); box.hidden = false;
-  box.innerHTML = NUMEROS.map(x =>
+  $('#gridNumeros').innerHTML = NUMEROS.map(x =>
     `<div><b data-conta="${+x.valor}" data-pos="${esc(x.sufixo || '')}">0</b><span>${esc(x.rotulo)}</span></div>`).join('');
   ligarContadores();
 }
 
 if (Array.isArray(DEPOIMENTOS) && DEPOIMENTOS.length) {
   $('#historias').hidden = false;
+  $('.nav-historias').hidden = false;
   const estrela = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>';
   $('#listaDepos').innerHTML = DEPOIMENTOS.map((d, i) => `
-    <article class="depo rv" style="--d:${i * 90}ms">
+    <article class="depo rv" style="--d:${i*90}ms">
       <div class="estrelas">${estrela.repeat(5)}</div>
-      <p>“${esc(d.texto)}”</p>
+      <p>&ldquo;${esc(d.texto)}&rdquo;</p>
       <footer>
         <div class="av">${esc((d.autor || '?').trim()[0])}</div>
         <div><b>${esc(d.autor || '')}</b><small>${esc(d.detalhe || '')}</small></div>
@@ -1170,7 +1290,7 @@ if (Array.isArray(EMPREENDIMENTOS) && EMPREENDIMENTOS.length) {
   $('#imoveis').hidden = false;
   $('.nav-imoveis').hidden = false;
   $('#listaImoveis').innerHTML = EMPREENDIMENTOS.map((m, i) => `
-    <article class="imovel rv" style="--d:${i * 90}ms">
+    <article class="imovel rv" style="--d:${i*90}ms">
       <div class="capa">${m.foto ? `<img src="${esc(m.foto)}" alt="${esc(m.nome)}" loading="lazy">` : ''}</div>
       <div class="corpo">
         <h3>${esc(m.nome)}</h3>
@@ -1192,7 +1312,7 @@ if (Array.isArray(EMPREENDIMENTOS) && EMPREENDIMENTOS.length) {
 }
 
 /* ============================================================
-   MEDIÇÃO (só liga se houver ID no dados.js e consentimento)
+   MEDIÇÃO (só com ID configurado e consentimento)
    ============================================================ */
 if (CONFIG.metaPixel || CONFIG.googleAnalytics) {
   const carregar = u => { const s = document.createElement('script'); s.async = true; s.src = u; document.head.append(s); };
