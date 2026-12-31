@@ -74,6 +74,11 @@ python3 -m http.server 8000
 # abra http://localhost:8000
 ```
 
+Site no ar: <https://corretormarcoantonio.vercel.app>
+
+```
+```
+
 ## Acessibilidade e desempenho
 
 - Respeita `prefers-reduced-motion`: quem desliga animações no sistema vê a página parada.

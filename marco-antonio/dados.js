@@ -18,7 +18,7 @@ const CONFIG = {
   cidade: 'Sinop',
   uf: 'MT',
   regiao: 'Sinop – MT e região',
-  site: 'https://marcoantoniocorretor.com.br',  // usado nas meta tags
+  site: 'https://corretormarcoantonio.vercel.app',  // usado nas meta tags
 
   // ---- Medição (deixe vazio para não carregar nada) ------------
   metaPixel: '',                       // ID do Meta Pixel
