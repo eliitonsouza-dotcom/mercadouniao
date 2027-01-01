@@ -48,6 +48,34 @@ A sequência copia a do site que serviu de referência:
 | `VIDEOS` | Os vídeos da seção "Clientes", com a capa e a legenda de cada um. |
 | `FOTOS` | O mural que corre sozinho. É só a lista de arquivos. |
 
+## Tema claro e escuro
+
+O site abre **claro, com os detalhes em laranja**. O botão de lua no cabeçalho
+troca para o tema escuro (terracota e dourado), e a escolha fica salva no
+navegador de quem visitou.
+
+Quem mexer no CSS precisa saber de uma regra só: as cores que mudam de tema
+vivem em variáveis no topo do arquivo — `:root` é o tema claro e
+`html[data-tema="escuro"]` é o escuro. Cor nova que precise acompanhar o tema
+vai como variável nos dois blocos, nunca cravada no meio do CSS.
+
+## Os imóveis
+
+Os três cards já estão no ar com o nome e a foto. Falta o Marco completar,
+em `EMPREENDIMENTOS`, o que só ele sabe:
+
+| Campo | Para que serve |
+|---|---|
+| `preco` | Valor em número (ex.: `239000`). Com `0` o card mostra "Consulte". |
+| `quartos` | Número de dormitórios |
+| `area` | Área em m² (vira uma etiqueta "XX m²") |
+| `obra` | "Lançamento", "Em obras", "Pronto para morar"… |
+| `bairro` | Bairro ou nome do loteamento |
+| `entrada` | A linha pequena embaixo do preço |
+
+**Confira a foto do Paiaguás.** Como a imagem do prédio veio sem identificação,
+ela foi atribuída ao Paiaguás por eliminação — as outras duas estavam nomeadas.
+
 A seção de imóveis começa escondida de propósito: nada é inventado. Ela aparece
 sozinha assim que você preencher a lista. O mesmo vale para os depoimentos escritos,
 que entram abaixo do mural se você cadastrar algum.

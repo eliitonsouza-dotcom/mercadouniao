@@ -31,7 +31,10 @@ const CONFIG = {
    no lugar. Só preencha com números verdadeiros.
    Ex.: { valor: 120, sufixo: '+', rotulo: 'famílias atendidas' }
    ============================================================ */
-const NUMEROS = [];
+const NUMEROS = [
+  { valor: 15, prefixo: '+', rotulo: 'anos de experiência como corretor' },
+  { valor: 70, prefixo: '+', rotulo: 'sonhos realizados em 2025 e 2026' }
+];
 
 /* ============================================================
    DEPOIMENTOS
@@ -49,7 +52,29 @@ const DEPOIMENTOS = [];
            quartos, area, preco (número), entrada, obra, destaques[],
            foto (caminho em img/, opcional)
    ============================================================ */
-const EMPREENDIMENTOS = [];
+const EMPREENDIMENTOS = [
+  {
+    nome: 'Residencial Parque Norte',
+    bairro: 'Canarinho 3',
+    tipo: 'Casa',
+    obra: 'Lançamento',
+    preco: 0,                       // 0 = o card mostra "Consulte"
+    entrada: 'Terrenos de 240 m²',
+    foto: 'img/imoveis/parque-norte.jpg'
+  },
+  {
+    nome: 'Residencial Tivoli',
+    tipo: 'Casa',
+    preco: 0,
+    foto: 'img/imoveis/tivoli.jpg'
+  },
+  {
+    nome: 'Residencial Paiaguás',
+    tipo: 'Apartamento',
+    preco: 0,
+    foto: 'img/imoveis/paiaguas.jpg'
+  }
+];
 
 /* ============================================================
    REGRAS DO MINHA CASA MINHA VIDA
