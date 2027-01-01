@@ -7,23 +7,33 @@ sem build e sem dependências. É só subir a pasta em qualquer hospedagem está
 marco-antonio/
 ├── index.html     página inteira (estrutura, estilo e scripts)
 ├── dados.js       ← O ÚNICO ARQUIVO QUE VOCÊ PRECISA EDITAR
-└── img/
-    ├── marco-hero.jpg     retrato do topo
-    ├── marco-sobre.jpg    retrato da seção "Quem sou"
-    ├── logo-ma.png        monograma MA (fundo transparente)
-    ├── logo-completo.jpg  logomarca completa
-    └── favicon.png
+├── img/
+│   ├── marco-hero.jpg     retrato do topo
+│   ├── marco-sobre.jpg    retrato da seção "Quem sou"
+│   ├── marco-rosto.jpg    rosto pequeno do cabeçalho fixo
+│   ├── logo-ma.png        monograma MA (fundo transparente)
+│   ├── logo-completo.jpg  logomarca completa
+│   ├── favicon.png
+│   └── entregas/          mural de fotos das entregas (e01.jpg … e16.jpg)
+└── video/
+    ├── v1.mp4 … v5.mp4    vídeos das entregas
+    └── v1.jpg … v5.jpg    a capa de cada vídeo (o que aparece antes do play)
 ```
 
-## ⚠️ Antes de publicar
+## Ordem das seções
 
-Abra `dados.js` e troque o número do WhatsApp:
+A sequência copia a do site que serviu de referência:
 
-```js
-whatsapp: '5566000000000',   // 55 + DDD + número, só dígitos
-```
-
-Enquanto isso não for feito, todos os botões do site levam a um número inválido.
+1. Topo (hero) — cabeçalho fixo com o "Simular grátis" sempre à mão
+2. Faixa de renda — o visitante arrasta e já vê o subsídio possível
+3. Quem sou eu — em primeira pessoa, ao lado da foto, com "Meus números"
+4. O que é possível com a sua renda — o simulador completo
+5. Minha Casa Minha Vida direto ao ponto
+6. Imóveis *(escondida até `EMPREENDIMENTOS` ter algo)*
+7. **Clientes — vídeos e mural de fotos das entregas**
+8. Quem vai estar com você
+9. Dúvidas
+10. Fecho
 
 ## O que dá para editar em `dados.js`
 
@@ -35,8 +45,43 @@ Enquanto isso não for feito, todos os botões do site levam a um número invál
 | `EMPREENDIMENTOS` | Lista vazia = a seção some do site e do menu. |
 | `MCMV` | Faixas de renda, tabela de juros, subsídios e tetos usados pelo simulador. |
 
-As seções de depoimentos e de imóveis começam escondidas de propósito: nada é inventado.
-Elas aparecem sozinhas assim que você preencher as listas.
+| `VIDEOS` | Os vídeos da seção "Clientes", com a capa e a legenda de cada um. |
+| `FOTOS` | O mural que corre sozinho. É só a lista de arquivos. |
+
+A seção de imóveis começa escondida de propósito: nada é inventado. Ela aparece
+sozinha assim que você preencher a lista. O mesmo vale para os depoimentos escritos,
+que entram abaixo do mural se você cadastrar algum.
+
+## Trocar ou acrescentar vídeos e fotos
+
+**Foto nova no mural:** salve em `img/entregas/` e acrescente o caminho na lista `FOTOS`
+do `dados.js`. O ideal é ficar em pé, na proporção 3 por 4 (ex.: 640 × 853).
+
+**Vídeo novo:** o site espera arquivos leves, senão demora a abrir no celular.
+Com o `ffmpeg` instalado, este comando prepara o vídeo e a capa de uma vez:
+
+```bash
+ffmpeg -i original.mp4 -vf "scale=432:-2" -c:v libx264 -crf 31 -preset slow \
+       -movflags +faststart -c:a aac -b:a 56k -ac 1 video/v6.mp4
+ffmpeg -ss 2 -i video/v6.mp4 -frames:v 1 video/v6.jpg
+```
+
+Depois é só acrescentar a entrada em `VIDEOS`:
+
+```js
+{ src: 'video/v6.mp4', poster: 'video/v6.jpg', cap: 'Sua legenda aqui' }
+```
+
+Os vídeos **só são baixados quando alguém toca no play** — a página abre leve
+mesmo com muitos deles.
+
+## ⚠️ Direito de imagem
+
+As fotos e os vídeos mostram clientes de verdade, alguns com crianças. Ter publicado
+no Instagram não é a mesma coisa que publicar num site comercial. Antes de divulgar,
+peça a autorização de uso de imagem de cada família — de preferência por escrito,
+nem que seja uma mensagem no WhatsApp guardada. Se alguém pedir para sair, é só
+tirar a linha correspondente em `VIDEOS` ou `FOTOS` e subir de novo.
 
 ## Simulador
 

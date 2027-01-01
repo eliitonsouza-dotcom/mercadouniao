@@ -345,6 +345,71 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   font-variant-numeric:tabular-nums}
 .numeros span{font-size:13px;color:var(--tx-f);line-height:1.4}
 
+/* ======================= ENTREGAS (vídeos + mural) ======================= */
+.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px}
+.reel{position:relative;border-radius:20px;overflow:hidden;background:#140802;
+  border:1px solid rgba(232,179,60,.16);box-shadow:0 26px 54px -26px rgba(0,0,0,.75);
+  transition:transform .55s var(--e),border-color .45s,box-shadow .55s}
+.reel:hover{transform:translateY(-8px);border-color:rgba(232,179,60,.5);
+  box-shadow:0 38px 70px -26px rgba(0,0,0,.85)}
+.reel .abre{all:unset;display:block;position:relative;width:100%;aspect-ratio:432/638;cursor:pointer}
+.reel .abre:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.reel img,.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel img{transition:transform .8s var(--e)}
+.reel:hover img{transform:scale(1.07)}
+.reel .play{position:absolute;inset:0;display:grid;place-items:center;
+  background:radial-gradient(ellipse at center,rgba(10,4,1,.12),rgba(10,4,1,.42))}
+.reel .play i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;
+  background:var(--g-gold);box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .45s var(--e-b)}
+.reel .play i svg{margin-left:3px}
+.reel:hover .play i{transform:scale(1.14)}
+.reel .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;font-size:12.5px;
+  font-weight:700;line-height:1.35;color:#fff;letter-spacing:-.01em;pointer-events:none;
+  background:linear-gradient(transparent,rgba(9,4,1,.9))}
+
+.mural{margin-top:18px;display:grid;gap:14px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.fita{display:flex;gap:14px;width:max-content;animation:desliza 72s linear infinite}
+.fita.volta{animation-duration:88s;animation-direction:reverse}
+.mural:hover .fita{animation-play-state:paused}
+.fita img{width:150px;height:200px;flex:none;object-fit:cover;border-radius:14px;cursor:zoom-in;
+  border:1px solid rgba(232,179,60,.14);transition:transform .45s var(--e),border-color .45s,filter .45s;
+  filter:saturate(.94)}
+.fita img:hover{transform:scale(1.08) translateY(-5px);border-color:var(--gold);filter:saturate(1.08)}
+@keyframes desliza{to{transform:translateX(calc(-50% - 7px))}}
+
+.real{display:inline-flex;align-items:center;gap:9px;margin-top:30px;padding:9px 17px;border-radius:100px;
+  font-size:13px;font-weight:600;color:var(--tx-m);background:rgba(232,179,60,.07);
+  border:1px solid rgba(232,179,60,.2)}
+.real b{color:var(--gold-l)}
+.ponto{width:7px;height:7px;border-radius:50%;background:var(--zap);box-shadow:0 0 0 0 rgba(37,211,102,.6);
+  animation:pulso 2.4s infinite}
+
+.lb{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:22px;
+  background:rgba(8,3,1,.93);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  opacity:0;pointer-events:none;transition:opacity .38s var(--e)}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:min(92vw,520px);max-height:86vh;border-radius:18px;
+  box-shadow:0 44px 96px rgba(0,0,0,.75);transform:scale(.93);transition:transform .45s var(--e-b)}
+.lb.on img{transform:scale(1)}
+.lb .x{position:absolute;top:18px;right:20px;width:44px;height:44px;border-radius:50%;display:grid;
+  place-items:center;background:rgba(255,246,236,.1);border:1px solid rgba(255,246,236,.2);
+  color:var(--cream);cursor:pointer;transition:background .3s,transform .3s}
+.lb .x:hover{background:rgba(255,246,236,.2);transform:rotate(90deg)}
+
+@media(max-width:980px){
+  .reels{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:60vw;max-width:100vw;
+    overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;
+    margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+    padding-left:max(22px,calc(50vw - 50%));padding-right:max(22px,calc(50vw - 50%));
+    scrollbar-width:none}
+  .reels::-webkit-scrollbar{display:none}
+  .reel{scroll-snap-align:center}
+  .fita img{width:118px;height:157px}
+}
+@media(max-width:560px){ .reels{grid-auto-columns:72vw} .fita img{width:104px;height:139px} }
+
 /* ======================= DEPOIMENTOS ======================= */
 .depos{display:grid;grid-template-columns:repeat(auto-fit,minmax(282px,1fr));gap:18px;margin-top:50px}
 .depo{padding:30px;border-radius:var(--r);background:#fff;border:1px solid rgba(138,52,20,.1);
@@ -573,7 +638,7 @@ header.fixo .eu img{width:40px;height:40px}
       <a href="#quem">Quem sou</a>
       <a href="#mcmv">Minha Casa Minha Vida</a>
       <a href="#imoveis" class="nav-imoveis" hidden>Imóveis</a>
-      <a href="#historias" class="nav-historias" hidden>Clientes</a>
+      <a href="#historias" class="nav-historias">Clientes</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a href="#possibilidades" class="btn btn-ouro btn-topo">Simular grátis</a>
@@ -867,15 +932,30 @@ header.fixo .eu img{width:40px;height:40px}
 </section>
 
 <!-- ===================== 6. HISTÓRIAS (some se vazio) ===================== -->
-<section id="historias" class="sec claro" hidden>
+<section id="historias" class="sec">
   <div class="wrap">
-    <span class="eyebrow rv">Clientes</span>
+    <span class="eyebrow rv">Entregas de verdade</span>
     <h2 class="t-sec rv" style="--d:80ms">Eles também achavam que <span class="ouro">não iam conseguir</span>...</h2>
-    <p class="sub rv" style="--d:160ms">Muita gente acha que precisa ganhar mais, juntar muito dinheiro ou
-      esperar o momento certo. Com a orientação certa, descobriram que já dava para começar.</p>
-    <div class="depos" id="listaDepos"></div>
+    <p class="sub rv" style="--d:160ms">Cada vídeo aqui foi gravado na porta da casa, no dia da chave.
+      Sem ator, sem banco de imagens, sem montagem. É gente de Sinop que cansou de pagar aluguel.</p>
+
+    <div class="reels rv" style="--d:220ms" id="reels"></div>
+
+    <div class="mural rv" style="--d:300ms" id="mural"></div>
+
+    <div class="real rv" style="--d:360ms">
+      <span class="ponto"></span>
+      Registros reais do dia a dia &mdash; <b>acompanhe no Instagram</b>
+    </div>
   </div>
 </section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="x" id="lbX" aria-label="Fechar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <img id="lbImg" alt="">
+</div>
 
 <!-- ===================== 7. QUEM VAI ESTAR COM VOCÊ ===================== -->
 <section id="jornada" class="sec claro">
@@ -1272,11 +1352,57 @@ if (Array.isArray(NUMEROS) && NUMEROS.length) {
   ligarContadores();
 }
 
+/* ======================= ENTREGAS: videos ======================= */
+/* O mp4 so baixa quando a pessoa toca no play - a pagina abre leve. */
+if (Array.isArray(VIDEOS) && VIDEOS.length) {
+  const seta = '<svg width="19" height="19" viewBox="0 0 24 24" fill="#2A1409"><path d="M8 5v14l11-7z"/></svg>';
+  $('#reels').innerHTML = VIDEOS.map((v) => `
+    <article class="reel">
+      <button class="abre" data-src="${esc(v.src)}" aria-label="Assistir: ${esc(v.cap || 'entrega de chave')}">
+        <img src="${esc(v.poster)}" alt="${esc(v.cap || '')}" loading="lazy" decoding="async">
+        <span class="play"><i>${seta}</i></span>
+        ${v.cap ? `<span class="cap">${esc(v.cap)}</span>` : ''}
+      </button>
+    </article>`).join('');
+
+  $('#reels').addEventListener('click', e => {
+    const b = e.target.closest('.abre');
+    if (!b) return;
+    $$('#reels video').forEach(v => v.pause());
+    const vd = document.createElement('video');
+    vd.src = b.dataset.src;
+    vd.controls = true; vd.autoplay = true; vd.playsInline = true; vd.preload = 'auto';
+    b.replaceWith(vd);
+  });
+}
+
+/* ======================= ENTREGAS: mural ======================= */
+if (Array.isArray(FOTOS) && FOTOS.length) {
+  const meio = Math.ceil(FOTOS.length / 2);
+  const cartao = f => `<img src="${esc(f)}" alt="Entrega de chave em Sinop" loading="lazy" decoding="async">`;
+  /* a fita vai duplicada para o laco fechar sem salto */
+  const fita = (lista, volta) =>
+    `<div class="fita${volta ? ' volta' : ''}">${(lista.concat(lista)).map(cartao).join('')}</div>`;
+  $('#mural').innerHTML = fita(FOTOS.slice(0, meio), false) + fita(FOTOS.slice(meio), true);
+
+  const lb = $('#lb'), lbImg = $('#lbImg');
+  const fechar = () => { lb.classList.remove('on'); document.body.style.overflow = '' };
+  $('#mural').addEventListener('click', e => {
+    if (e.target.tagName !== 'IMG') return;
+    lbImg.src = e.target.src;
+    lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  });
+  lb.addEventListener('click', e => { if (e.target === lb) fechar() });
+  $('#lbX').addEventListener('click', fechar);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) fechar() });
+}
+
+/* Depoimentos escritos entram abaixo do mural, se o Marco cadastrar algum. */
 if (Array.isArray(DEPOIMENTOS) && DEPOIMENTOS.length) {
-  $('#historias').hidden = false;
-  $('.nav-historias').hidden = false;
   const estrela = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></svg>';
-  $('#listaDepos').innerHTML = DEPOIMENTOS.map((d, i) => `
+  const cx = document.createElement('div');
+  cx.className = 'depos';
+  cx.innerHTML = DEPOIMENTOS.map((d, i) => `
     <article class="depo rv" style="--d:${i*90}ms">
       <div class="estrelas">${estrela.repeat(5)}</div>
       <p>&ldquo;${esc(d.texto)}&rdquo;</p>
@@ -1285,6 +1411,7 @@ if (Array.isArray(DEPOIMENTOS) && DEPOIMENTOS.length) {
         <div><b>${esc(d.autor || '')}</b><small>${esc(d.detalhe || '')}</small></div>
       </footer>
     </article>`).join('');
+  $('#historias .wrap').append(cx);
   observar();
 }
 
@@ -1371,5 +1498,6 @@ aoRolar();
  "knowsAbout":["Minha Casa Minha Vida","Financiamento imobiliário","Primeiro imóvel","Caixa Econômica Federal"],
  "image":"img/marco-sobre.jpg"}
 </script>
+
 </body>
 </html>

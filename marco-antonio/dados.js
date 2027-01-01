@@ -55,6 +55,22 @@ const EMPREENDIMENTOS = [];
    REGRAS DO MINHA CASA MINHA VIDA
    Confira periodicamente — mudam por portaria.
    ============================================================ */
+/* ============================================================
+   ENTREGAS — vídeos e fotos reais das entregas de chave.
+   Para trocar: jogue o arquivo novo em video/ ou img/entregas/
+   e mude a lista aqui. A legenda aparece por cima do vídeo.
+   ============================================================ */
+const VIDEOS = [
+  { src: 'video/v1.mp4', poster: 'video/v1.jpg', cap: 'Entrega da chave, na porta de casa' },
+  { src: 'video/v2.mp4', poster: 'video/v2.jpg', cap: 'Conhecendo a casa nova por dentro' },
+  { src: 'video/v3.mp4', poster: 'video/v3.jpg', cap: 'Dia de entrega, com a família junto' },
+  { src: 'video/v4.mp4', poster: 'video/v4.jpg', cap: 'Mais uma chave entregue em Sinop' },
+  { src: 'video/v5.mp4', poster: 'video/v5.jpg', cap: 'Recebendo a casa nova' }
+];
+
+/* O mural roda sozinho. Acrescente ou tire arquivos à vontade. */
+const FOTOS = Array.from({ length: 16 }, (_, i) => `img/entregas/e${String(i + 1).padStart(2, '0')}.jpg`);
+
 const MCMV = {
   conferido: '31/12/2026',
   virada: '2027-01-04',          // data em que as taxas novas passam a valer
